@@ -81,15 +81,20 @@ describe("birthYearAnswer", () => {
     expect(m.early).not.toBeNull();
     expect(m.early!.sentence).toContain("možný už nyní");
     expect(m.early!.sentence).toContain("u mužů a bezdětných žen");
-    expect(m.early!.sentence).toContain("U žen s dětmi se počítá od jejich věku v tabulce.");
+    expect(m.early!.sentence).toContain("U žen s dětmi záleží na jejich zákonném důchodovém věku v tabulce.");
     for (const year of ["2024", "2025", "2026"]) expect(m.early!.sentence).not.toContain(year);
     expect(m.faq.some((f) => /předčasn/i.test(f.q))).toBe(true);
   });
   it("early retirement on a women-split page is qualified", () => {
     const m = birthYearAnswer(1970, 2026);
     expect(m.early!.sentence).toContain(bindNumbers("u mužů a bezdětných žen tedy ve věku"));
-    expect(m.early!.sentence).toContain("U žen s dětmi se počítá od jejich věku v tabulce.");
+    expect(m.early!.sentence).toContain("U žen s dětmi záleží na jejich zákonném důchodovém věku v tabulce.");
     expect(birthYearAnswer(1975, 2026).early!.sentence).not.toContain("bezdětných");
+    for (const y of [1961, 1964, 1966, 1972]) {
+      const early = birthYearAnswer(y, y < 1963 ? 2020 : 2026).early!;
+      expect(early.sentence).toContain("U žen s dětmi záleží na jejich zákonném důchodovém věku v tabulce.");
+      expect(early.sentence).not.toContain("se počítá od");
+    }
   });
   it.each([
     [1963, "1 rok", "zbývá ještě alespoň"],

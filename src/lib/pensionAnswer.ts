@@ -104,7 +104,7 @@ function answerSentence(
 
 /** Early retirement: dated while the window lies ahead, tenseless once it has opened. */
 function earlySentence(earlyAge: string, earlyReach: Reach, currentYear: number, hasWomenSplit: boolean): string {
-  const womenNote = "U žen s dětmi se počítá od jejich věku v tabulce.";
+  const womenNote = "U žen s dětmi záleží na jejich zákonném důchodovém věku v tabulce.";
   if (earlyReach.from <= currentYear) {
     return hasWomenSplit
       ? `Předčasný důchod je u tohoto ročníku možný už nyní, u mužů a bezdětných žen nejdříve od věku ${earlyAge}, při splnění potřebné doby pojištění. ${womenNote} Předčasný důchod je ale trvale nižší.`
