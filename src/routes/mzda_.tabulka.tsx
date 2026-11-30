@@ -3,7 +3,7 @@ import { Breadcrumb, DataTable } from "@/components/answers/AnswerPage";
 import { SALARY_AMOUNTS, SALARY_TABLE_PATH } from "@/lib/answerPages";
 import { bindNumbers } from "@/lib/nbsp";
 import { CZ_2026, formatCzk } from "@/lib/salary";
-import { SALARY_ASSUMPTIONS, salaryTable } from "@/lib/salaryAnswer";
+import { SALARY_TABLE_ASSUMPTIONS, salaryTable } from "@/lib/salaryAnswer";
 import { breadcrumbLd, canonical } from "@/lib/seo";
 
 const CRUMBS = [
@@ -54,7 +54,7 @@ function SalaryTablePage() {
       <div>
         <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{h1}</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-          {bindNumbers(SALARY_ASSUMPTIONS)}
+          {bindNumbers(SALARY_TABLE_ASSUMPTIONS)}
         </p>
       </div>
       <DataTable

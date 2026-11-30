@@ -39,6 +39,9 @@ const NEIGHBOUR_STEP = 5000;
 export const SALARY_ASSUMPTIONS =
   "Platí pro zaměstnance s podepsaným prohlášením poplatníka, bez dětí a bez dalších slev.";
 
+export const SALARY_TABLE_ASSUMPTIONS =
+  "Platí pro zaměstnance s podepsaným prohlášením poplatníka, bez dalších slev.";
+
 export const NOTE_TEXT: Record<SalaryNote, string> = {
   belowMinWage:
     "Mzda je pod minimální mzdou, proto zaměstnanec doplácí zdravotní pojištění do minimálního vyměřovacího základu.",
