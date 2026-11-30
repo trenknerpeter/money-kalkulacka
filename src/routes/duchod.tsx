@@ -13,6 +13,7 @@ import { Eyebrow, Panel } from "@/components/Panel";
 import { PageHeader } from "@/components/PageHeader";
 import { RetirementVisual } from "@/components/home/Illustrations";
 import { SeoArticle } from "@/components/SeoArticle";
+import { BirthYearHubLinks } from "@/components/answers/HubLinks";
 import { Switch } from "@/components/ui/switch";
 import { useCurrency } from "@/lib/currency";
 import { useT } from "@/lib/i18n";
@@ -65,6 +66,7 @@ function DuchodWithArticle() {
     <>
       <Duchod />
       <SeoArticle page="duchod" />
+      <BirthYearHubLinks />
     </>
   );
 }
@@ -486,7 +488,9 @@ function Duchod() {
                 <span className="flex items-center gap-2">
                   <span className="size-2.5 rounded-sm bg-warning" />
                   {t("State pension")}{" "}
-                  <span className="tnum font-medium text-ink-foreground">{formatCzk(p.monthly)}</span>
+                  <span className="tnum font-medium text-ink-foreground">
+                    {formatCzk(p.monthly)}
+                  </span>
                 </span>
                 <span className="flex items-center gap-2">
                   <span className="size-2.5 rounded-sm bg-ink-foreground/55" />

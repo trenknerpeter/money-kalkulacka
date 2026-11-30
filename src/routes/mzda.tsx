@@ -29,6 +29,7 @@ import { cn } from "@/lib/utils";
 import { canonical, faqLd, webAppLd } from "@/lib/seo";
 import { SEO_CONTENT } from "@/lib/seoContent";
 import { SeoArticle } from "@/components/SeoArticle";
+import { SalaryHubLinks } from "@/components/answers/HubLinks";
 
 export const Route = createFileRoute("/mzda")({
   head: () => ({
@@ -66,6 +67,7 @@ function MzdaWithArticle() {
     <>
       <Mzda />
       <SeoArticle page="mzda" />
+      <SalaryHubLinks />
     </>
   );
 }
