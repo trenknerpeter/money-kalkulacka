@@ -1,7 +1,7 @@
 const NBSP = " ";
 
 // Units that must stay on the same line as the number before them.
-const EXACT_UNITS = "Kč|%|€|CZK|EUR|let|roků|roky|roku|měsíců|měsíce|years|months";
+const EXACT_UNITS = "Kč|%|€|CZK|EUR|let|rok|roků|roky|roku|měsíc|měsíců|měsíce|years|months";
 // Word stems that take any ending ("miliony", "milionů", "miliardy", "million").
 const STEM_UNITS = "milion|million|miliard|billion";
 

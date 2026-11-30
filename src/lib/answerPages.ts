@@ -1,4 +1,4 @@
-import { CZ_2026 } from "./salary";
+import { CURRENT_SALARY_RULES } from "./salary";
 
 const POSITIVE_INT = /^[1-9]\d*$/;
 
@@ -12,7 +12,7 @@ function range(from: number, to: number, step: number): number[] {
 
 export const SALARY_AMOUNTS: readonly number[] = [
   ...range(20_000, 100_000, 1_000),
-  CZ_2026.minWage,
+  CURRENT_SALARY_RULES.minWage,
   ...range(105_000, 200_000, 5_000),
 ].sort((a, b) => a - b);
 

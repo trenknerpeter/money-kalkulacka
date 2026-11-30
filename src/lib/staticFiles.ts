@@ -6,7 +6,7 @@ import {
   SALARY_AMOUNTS,
   SALARY_TABLE_PATH,
 } from "./answerPages";
-import { CZ_2026, formatCzk } from "./salary";
+import { CURRENT_SALARY_RULES, formatCzk } from "./salary";
 import { SITE_NAME, SITE_URL } from "./seo";
 
 /*
@@ -42,7 +42,7 @@ export function buildSitemap(): string {
 }
 
 export function buildLlmsTxt(): string {
-  const year = CZ_2026.year;
+  const year = CURRENT_SALARY_RULES.year;
   const grossFirst = formatCzk(SALARY_AMOUNTS[0] ?? 0);
   const grossLast = formatCzk(SALARY_AMOUNTS[SALARY_AMOUNTS.length - 1] ?? 0);
   const yearFirst = BIRTH_YEARS[0];

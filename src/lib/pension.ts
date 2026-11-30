@@ -40,6 +40,9 @@ export const CZ_PENSION_2026: PensionRules = {
   averageWage: 48967,
 };
 
+/** The rules the answer pages use; the yearly rollover changes only this line. */
+export const CURRENT_PENSION_RULES = CZ_PENSION_2026;
+
 /** Share of the first band (up to RH1) that counts: 99% in 2026, −1 point a year, floor 90% from 2035. */
 export function firstBandRate(pensionYear: number): number {
   const steps = Math.max(0, pensionYear - CZ_PENSION_2026.year);
