@@ -16,8 +16,10 @@ import { Route as InvestRouteImport } from './routes/invest'
 import { Route as MortgageRouteImport } from './routes/mortgage'
 import { Route as MzdaRouteImport } from './routes/mzda'
 import { Route as PlanRouteImport } from './routes/plan'
+import { Route as DuchodRocnikRouteImport } from './routes/duchod_.rocnik'
 import { Route as MzdaGrossRouteImport } from './routes/mzda_.$gross'
 import { Route as MzdaTabulkaRouteImport } from './routes/mzda_.tabulka'
+import { Route as DuchodRocnikYearRouteImport } from './routes/duchod_.rocnik_.$year'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -54,6 +56,11 @@ const PlanRoute = PlanRouteImport.update({
   path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DuchodRocnikRoute = DuchodRocnikRouteImport.update({
+  id: '/duchod_/rocnik',
+  path: '/duchod/rocnik',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MzdaGrossRoute = MzdaGrossRouteImport.update({
   id: '/mzda_/$gross',
   path: '/mzda/$gross',
@@ -62,6 +69,11 @@ const MzdaGrossRoute = MzdaGrossRouteImport.update({
 const MzdaTabulkaRoute = MzdaTabulkaRouteImport.update({
   id: '/mzda_/tabulka',
   path: '/mzda/tabulka',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DuchodRocnikYearRoute = DuchodRocnikYearRouteImport.update({
+  id: '/duchod_/rocnik_/$year',
+  path: '/duchod/rocnik/$year',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -73,8 +85,10 @@ export interface FileRoutesByFullPath {
   '/mortgage': typeof MortgageRoute
   '/mzda': typeof MzdaRoute
   '/plan': typeof PlanRoute
+  '/duchod/rocnik': typeof DuchodRocnikRoute
   '/mzda/$gross': typeof MzdaGrossRoute
   '/mzda/tabulka': typeof MzdaTabulkaRoute
+  '/duchod/rocnik/$year': typeof DuchodRocnikYearRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -84,8 +98,10 @@ export interface FileRoutesByTo {
   '/mortgage': typeof MortgageRoute
   '/mzda': typeof MzdaRoute
   '/plan': typeof PlanRoute
+  '/duchod/rocnik': typeof DuchodRocnikRoute
   '/mzda/$gross': typeof MzdaGrossRoute
   '/mzda/tabulka': typeof MzdaTabulkaRoute
+  '/duchod/rocnik/$year': typeof DuchodRocnikYearRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -96,8 +112,10 @@ export interface FileRoutesById {
   '/mortgage': typeof MortgageRoute
   '/mzda': typeof MzdaRoute
   '/plan': typeof PlanRoute
+  '/duchod_/rocnik': typeof DuchodRocnikRoute
   '/mzda_/$gross': typeof MzdaGrossRoute
   '/mzda_/tabulka': typeof MzdaTabulkaRoute
+  '/duchod_/rocnik_/$year': typeof DuchodRocnikYearRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -109,8 +127,10 @@ export interface FileRouteTypes {
     | '/mortgage'
     | '/mzda'
     | '/plan'
+    | '/duchod/rocnik'
     | '/mzda/$gross'
     | '/mzda/tabulka'
+    | '/duchod/rocnik/$year'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -120,8 +140,10 @@ export interface FileRouteTypes {
     | '/mortgage'
     | '/mzda'
     | '/plan'
+    | '/duchod/rocnik'
     | '/mzda/$gross'
     | '/mzda/tabulka'
+    | '/duchod/rocnik/$year'
   id:
     | '__root__'
     | '/'
@@ -131,8 +153,10 @@ export interface FileRouteTypes {
     | '/mortgage'
     | '/mzda'
     | '/plan'
+    | '/duchod_/rocnik'
     | '/mzda_/$gross'
     | '/mzda_/tabulka'
+    | '/duchod_/rocnik_/$year'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -143,8 +167,10 @@ export interface RootRouteChildren {
   MortgageRoute: typeof MortgageRoute
   MzdaRoute: typeof MzdaRoute
   PlanRoute: typeof PlanRoute
+  DuchodRocnikRoute: typeof DuchodRocnikRoute
   MzdaGrossRoute: typeof MzdaGrossRoute
   MzdaTabulkaRoute: typeof MzdaTabulkaRoute
+  DuchodRocnikYearRoute: typeof DuchodRocnikYearRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -198,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/duchod_/rocnik': {
+      id: '/duchod_/rocnik'
+      path: '/duchod/rocnik'
+      fullPath: '/duchod/rocnik'
+      preLoaderRoute: typeof DuchodRocnikRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mzda_/$gross': {
       id: '/mzda_/$gross'
       path: '/mzda/$gross'
@@ -212,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MzdaTabulkaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/duchod_/rocnik_/$year': {
+      id: '/duchod_/rocnik_/$year'
+      path: '/duchod/rocnik/$year'
+      fullPath: '/duchod/rocnik/$year'
+      preLoaderRoute: typeof DuchodRocnikYearRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -223,8 +263,10 @@ const rootRouteChildren: RootRouteChildren = {
   MortgageRoute: MortgageRoute,
   MzdaRoute: MzdaRoute,
   PlanRoute: PlanRoute,
+  DuchodRocnikRoute: DuchodRocnikRoute,
   MzdaGrossRoute: MzdaGrossRoute,
   MzdaTabulkaRoute: MzdaTabulkaRoute,
+  DuchodRocnikYearRoute: DuchodRocnikYearRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

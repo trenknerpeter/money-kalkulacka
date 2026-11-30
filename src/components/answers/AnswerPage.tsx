@@ -52,7 +52,7 @@ export function AnswerHero({
 }: {
   h1: string;
   sentence: string;
-  note: string;
+  note?: string;
   cta: { href: string; label: string };
   eyebrow?: string;
 }) {
@@ -70,7 +70,9 @@ export function AnswerHero({
       <p className="mt-4 max-w-2xl text-xl font-semibold leading-snug tracking-tight sm:text-2xl">
         {bindNumbers(sentence)}
       </p>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">{bindNumbers(note)}</p>
+      {note && (
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-muted">{bindNumbers(note)}</p>
+      )}
       {/* Plain <a>: the calculator reads its query string on load. */}
       <a
         href={cta.href}
