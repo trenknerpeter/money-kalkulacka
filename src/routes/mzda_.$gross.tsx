@@ -92,6 +92,7 @@ function SalaryAnswerPage() {
           cells: [KIDS_LABEL[k.kids] ?? `${k.kids} dětí`, formatCzk(k.net)],
         }))}
       />
+      <p className="-mt-4 text-sm leading-relaxed text-muted-foreground">{a.childBenefitSentence}</p>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <StatTile label="Náklady zaměstnavatele" value={formatCzk(a.employerCost)} />
@@ -102,6 +103,8 @@ function SalaryAnswerPage() {
           value={bindNumbers(`${pct.format(a.deductionPct)} %`)}
         />
       </div>
+
+      <p className="text-sm leading-relaxed text-muted-foreground">{a.averageWageSentence}</p>
 
       {a.notes.length > 0 && (
         <ul className="space-y-2 text-sm leading-relaxed text-muted-foreground">

@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
 import { SALARY_AMOUNTS } from "./answerPages";
+import { bindNumbers } from "./nbsp";
+import { CZ_PENSION_2026 } from "./pension";
 import { calcSalary, CZ_2026, formatCzk } from "./salary";
-import { salaryAnswer, salaryTable } from "./salaryAnswer";
+import { NOTE_TEXT, salaryAnswer, salaryTable } from "./salaryAnswer";
+import { SITE_NAME } from "./seo";
 
 describe("salaryAnswer", () => {
   it("45 000 Kč matches the engine and the hand-checked figures", () => {
@@ -50,6 +53,43 @@ describe("salaryAnswer", () => {
     const all = SALARY_AMOUNTS.map((g) => salaryAnswer(g));
     expect(new Set(all.map((m) => m.title)).size).toBe(all.length);
     expect(new Set(all.map((m) => m.description)).size).toBe(all.length);
+  });
+  it("45 000 Kč: share of the average wage and the one-child benefit", () => {
+    const m = salaryAnswer(45000);
+    expect(m.averageWage).toBe(CZ_PENSION_2026.averageWage);
+    expect(m.averageWagePct).toBe(92);
+    expect(m.averageWageSentence).toBe(
+      bindNumbers(
+        `Hrubá mzda ${formatCzk(45000)} je 92 % průměrné mzdy (${formatCzk(CZ_PENSION_2026.averageWage)}, rok ${CZ_PENSION_2026.year}).`,
+      ),
+    );
+    expect(m.childBenefitSentence).toBe(
+      bindNumbers(`Daňové zvýhodnění na jedno dítě sníží při této mzdě daň o ${formatCzk(1267)}.`),
+    );
+  });
+  it("20 000 Kč: the one-child benefit exceeds the tax and is paid as a bonus", () => {
+    const { bonus } = calcSalary({ gross: 20000, signed: true, kids: 1 }).childBenefit;
+    expect(bonus).toBeGreaterThan(0);
+    expect(salaryAnswer(20000).childBenefitSentence).toBe(
+      bindNumbers(
+        `Daňové zvýhodnění na jedno dítě je při této mzdě vyšší než daň, takže ${formatCzk(bonus)} dostanete jako daňový bonus.`,
+      ),
+    );
+  });
+  it("the marginal FAQ names the gross, is bound, and speaks of the next 1 000 Kč only", () => {
+    const m = salaryAnswer(45000);
+    const q = m.faq[2]!;
+    expect(q.q).toBe(bindNumbers(`Kolik mi zůstane z další tisícovky, když mám hrubou mzdu ${formatCzk(45000)}?`));
+    expect(q.a).toBe(
+      bindNumbers(`Z další tisícovky hrubého vám při mzdě ${formatCzk(45000)} zůstane ${formatCzk(734)} čistého.`),
+    );
+    for (const f of m.faq) expect(bindNumbers(f.q)).toBe(f.q);
+    expect(new Set(SALARY_AMOUNTS.map((g) => salaryAnswer(g).faq[2]!.q)).size).toBe(SALARY_AMOUNTS.length);
+  });
+  it("title uses the site name; notes carry their qualifiers", () => {
+    expect(salaryAnswer(45000).title).toMatch(new RegExp(`— ${SITE_NAME}$`));
+    expect(NOTE_TEXT.aboveSocialCap).toContain("roční částka uvedená výše s tím nepočítá.");
+    expect(NOTE_TEXT.belowMinWage).toContain("(např. při částečném úvazku)");
   });
   it("yearly rollover: another rules object changes the year in copy", () => {
     expect(salaryAnswer(45000, { ...CZ_2026, year: 2027 }).h1).toContain("2027");

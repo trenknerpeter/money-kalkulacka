@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Breadcrumb, DataTable } from "@/components/answers/AnswerPage";
 import { SALARY_AMOUNTS, SALARY_TABLE_PATH } from "@/lib/answerPages";
 import { bindNumbers } from "@/lib/nbsp";
-import { CZ_2026, formatCzk } from "@/lib/salary";
+import { CURRENT_SALARY_RULES, formatCzk } from "@/lib/salary";
 import { SALARY_TABLE_ASSUMPTIONS, salaryTable } from "@/lib/salaryAnswer";
-import { breadcrumbLd, canonical } from "@/lib/seo";
+import { breadcrumbLd, canonical, SITE_NAME } from "@/lib/seo";
 
 const CRUMBS = [
   { name: "Kalkulačka čisté mzdy", path: "/mzda" },
@@ -15,12 +15,12 @@ const CRUMBS = [
 export const Route = createFileRoute("/mzda_/tabulka")({
   loader: () => {
     const rows = salaryTable();
-    const year = CZ_2026.year;
+    const year = CURRENT_SALARY_RULES.year;
     const first = formatCzk(SALARY_AMOUNTS[0] ?? 0);
     const last = formatCzk(SALARY_AMOUNTS[SALARY_AMOUNTS.length - 1] ?? 0);
     return {
       rows,
-      title: bindNumbers(`Tabulka čisté mzdy ${year}: hrubá a čistá mzda — Money Kalkulačka`),
+      title: bindNumbers(`Tabulka čisté mzdy ${year}: hrubá a čistá mzda — ${SITE_NAME}`),
       description: bindNumbers(
         `Čistá mzda pro hrubé mzdy od ${first} do ${last} v roce ${year}: bez dětí, se dvěma dětmi a náklady zaměstnavatele.`,
       ),
