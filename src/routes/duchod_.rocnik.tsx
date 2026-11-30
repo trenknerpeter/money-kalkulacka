@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Breadcrumb, DataTable } from "@/components/answers/AnswerPage";
-import { BIRTH_YEAR_TABLE_PATH } from "@/lib/answerPages";
+import { BIRTH_YEAR_TABLE_PATH, BIRTH_YEARS } from "@/lib/answerPages";
 import { bindNumbers } from "@/lib/nbsp";
-import { birthYearTable } from "@/lib/pensionAnswer";
+import { birthYearTable, PENSION_BASIS, WOMEN_FROM, WOMEN_TO } from "@/lib/pensionAnswer";
 import { breadcrumbLd, canonical, SITE_NAME } from "@/lib/seo";
 
 const H1 = "Odchod do důchodu podle ročníku narození";
 const TITLE = `${H1} — ${SITE_NAME}`;
-const DESCRIPTION =
-  "Zákonný důchodový věk a rok odchodu do důchodu pro každý ročník narození od 1961 výše.";
+const DESCRIPTION = `Zákonný důchodový věk a rok odchodu do důchodu pro každý ročník narození od ročníku ${BIRTH_YEARS[0]}.`;
+const WOMEN_NOTE = `U ročníků ${WOMEN_FROM}–${WOMEN_TO} platí uvedený věk pro muže a bezdětné ženy; ženám s dětmi se snižuje podle počtu vychovaných dětí (viz stránka ročníku).`;
 
 const CRUMBS = [
   { name: "Důchodová kalkulačka", path: "/duchod" },
@@ -38,7 +38,11 @@ function BirthYearTablePage() {
   return (
     <div className="mx-auto max-w-3xl space-y-8">
       <Breadcrumb items={CRUMBS} />
-      <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{H1}</h1>
+      <div>
+        <h1 className="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{H1}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{bindNumbers(WOMEN_NOTE)}</p>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{bindNumbers(PENSION_BASIS)}</p>
+      </div>
       <DataTable
         caption="Zákonný důchodový věk podle ročníku"
         head={["Ročník", "Zákonný důchodový věk", "Rok odchodu"]}
@@ -53,7 +57,7 @@ function BirthYearTablePage() {
               {r.label}
             </a>,
             bindNumbers(r.age),
-            r.reach.from === r.reach.to ? `${r.reach.from}` : `${r.reach.from}–${r.reach.to}`,
+            r.reachText,
           ],
         }))}
       />

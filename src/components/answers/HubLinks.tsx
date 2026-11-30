@@ -3,13 +3,13 @@ import {
   BIRTH_YEAR_TABLE_PATH,
   BIRTH_YEARS,
   birthYearPath,
-  FLAT_FROM,
   SALARY_AMOUNTS,
   SALARY_TABLE_PATH,
   salaryPath,
   YOUNGER_PATH,
 } from "@/lib/answerPages";
-import { CZ_2026, formatCzk } from "@/lib/salary";
+import { YOUNGER_LABEL } from "@/lib/pensionAnswer";
+import { CURRENT_SALARY_RULES, formatCzk } from "@/lib/salary";
 
 /*
  * Link blocks under the two calculators' articles, so crawlers and readers can reach
@@ -23,7 +23,7 @@ const hubAmounts = () =>
   SALARY_AMOUNTS.filter(
     (g) =>
       (g >= 20_000 && g <= 100_000 && g % 5_000 === 0) ||
-      g === CZ_2026.minWage ||
+      g === CURRENT_SALARY_RULES.minWage ||
       EXTRA_AMOUNTS.includes(g),
   );
 
@@ -49,7 +49,7 @@ export function BirthYearHubLinks() {
         title="Odchod do důchodu podle ročníku"
         links={[
           ...BIRTH_YEARS.map((y) => ({ label: String(y), href: birthYearPath(y) })),
-          { label: `${FLAT_FROM} a mladší`, href: YOUNGER_PATH },
+          { label: YOUNGER_LABEL, href: YOUNGER_PATH },
         ]}
       />
       <ArrowLink href={BIRTH_YEAR_TABLE_PATH}>Tabulka zákonného důchodového věku</ArrowLink>

@@ -2,7 +2,16 @@ import { describe, expect, it } from "vitest";
 import { BIRTH_YEARS, YOUNGER_PATH } from "./answerPages";
 import { bindNumbers } from "./nbsp";
 import { statutoryAgeMonths } from "./pension";
-import { ageText, birthYearAnswer, birthYearTable, reachYears, youngerAnswer } from "./pensionAnswer";
+import { CZ_PENSION_2026 } from "./pension";
+import {
+  ageText,
+  birthYearAnswer,
+  birthYearTable,
+  reachYears,
+  WOMEN_FROM,
+  WOMEN_TO,
+  youngerAnswer,
+} from "./pensionAnswer";
 
 describe("reachYears", () => {
   it("whole-year ages land in one year", () => expect(reachYears(1990, 67 * 12)).toEqual({ from: 2057, to: 2057 }));
@@ -49,14 +58,59 @@ describe("birthYearAnswer", () => {
     const first = birthYearAnswer(1975, 2040);
     expect(first.status).toBe("thisYear");
     expect(first.yearsLeft).toBeNull();
+    expect(first.yearsLeftText).toBeNull();
     expect(first.early).toBeNull();
-    expect(first.answerSentence).toContain("Dosahujete");
-    expect(birthYearAnswer(1961, 2026).status).toBe("thisYear");
+    expect(first.answerSentence).toContain(bindNumbers("Dosáhnete ho v roce 2040 nebo 2041, podle měsíce narození."));
   });
-  it.each([1963, 1964])("%i at 2026: early window already started, so no early retirement", (y) => {
+  it("this year, first of two possible years already past: past or future by birth month", () => {
+    const m = birthYearAnswer(1961, 2026);
+    expect(m.status).toBe("thisYear");
+    expect(m.answerSentence).toContain(
+      "Dosáhli jste ho v roce 2025, nebo ho dosáhnete v roce 2026, podle měsíce narození.",
+    );
+    expect(m.answerSentence).not.toContain("Dosahujete");
+  });
+  it("this year, a whole-year age: present tense", () => {
+    const m = birthYearAnswer(1965, 2030);
+    expect(m.status).toBe("thisYear");
+    expect(m.answerSentence).toContain("Dosahujete ho v roce 2030.");
+  });
+  it.each([1963, 1964])("%i at 2026: early window already open, so the tenseless early sentence", (y) => {
     const m = birthYearAnswer(y, 2026);
-    expect(m.early).toBeNull();
-    expect(m.faq.some((f) => /předčasn/i.test(f.q))).toBe(false);
+    expect(m.status).toBe("ahead");
+    expect(m.early).not.toBeNull();
+    expect(m.early!.sentence).toContain("možný už nyní");
+    expect(m.early!.sentence).toContain("u mužů a bezdětných žen");
+    expect(m.early!.sentence).toContain("U žen s dětmi se počítá od jejich věku v tabulce.");
+    for (const year of ["2024", "2025", "2026"]) expect(m.early!.sentence).not.toContain(year);
+    expect(m.faq.some((f) => /předčasn/i.test(f.q))).toBe(true);
+  });
+  it("early retirement on a women-split page is qualified", () => {
+    const m = birthYearAnswer(1970, 2026);
+    expect(m.early!.sentence).toContain(bindNumbers("u mužů a bezdětných žen tedy ve věku"));
+    expect(m.early!.sentence).toContain("U žen s dětmi se počítá od jejich věku v tabulce.");
+    expect(birthYearAnswer(1975, 2026).early!.sentence).not.toContain("bezdětných");
+  });
+  it.each([
+    [1963, "1 rok", "zbývá ještě alespoň"],
+    [1964, "2 roky", "zbývají ještě alespoň"],
+    [1965, "4 roky", "zbývají ještě"],
+    [1967, "6 let", "zbývá ještě alespoň"],
+  ])("%i at 2026: %s left, verb agrees", (y, text, verb) => {
+    const m = birthYearAnswer(y, 2026);
+    expect(m.yearsLeftText).toBe(text);
+    const when = m.faq[0]!.a;
+    expect(when).toContain(bindNumbers(`V roce 2026 do něj ${verb} ${text}.`));
+  });
+  it("carries the legal basis with the rules year", () => {
+    const basis = `Podle zákona o důchodovém pojištění ve znění platném v roce ${CZ_PENSION_2026.year}.`;
+    expect(birthYearAnswer(1975, 2026).basis).toBe(basis);
+    expect(youngerAnswer(2026).basis).toBe(basis);
+  });
+  it("women split covers 1961–1972", () => {
+    expect([WOMEN_FROM, WOMEN_TO]).toEqual([1961, 1972]);
+    expect(birthYearAnswer(1972, 2026).womenByChildren).not.toBeNull();
+    expect(birthYearAnswer(1973, 2026).womenByChildren).toBeNull();
   });
   it("1975 at 2026 still offers early retirement", () => {
     const m = birthYearAnswer(1975, 2026);
@@ -73,6 +127,7 @@ describe("birthYearAnswer", () => {
     const all = BIRTH_YEARS.map((y) => birthYearAnswer(y, 2026));
     expect(new Set(all.map((m) => m.title)).size).toBe(all.length);
     expect(new Set(all.map((m) => m.description)).size).toBe(all.length);
+    for (const m of all) expect(m.description.length).toBeLessThanOrEqual(165);
   });
   it("never uses a bare 'důchodový věk'", () => {
     const text = JSON.stringify([...BIRTH_YEARS.map((y) => birthYearAnswer(y, 2026)), youngerAnswer(2026)]);
@@ -87,8 +142,20 @@ it("youngerAnswer covers 1989–2005 at 67", () => {
   expect(m.years[0]).toEqual({ birthYear: 1989, reachYear: 2056, yearsLeft: 30 });
 });
 
+it("youngerAnswer: genitive plural in sentences, nominative label", () => {
+  const m = youngerAnswer(2026);
+  expect(m.answerSentence).toContain(bindNumbers("Zákonný důchodový věk ročníků 1989 a mladších je 67 let."));
+  expect(m.faq[0]!.a).toContain("ročníků 1989 a mladších");
+  expect(JSON.stringify(m)).not.toContain("ročníku 1989 a mladší");
+  expect(m.label).toBe("Ročník 1989 a mladší");
+  expect(m.title).toMatch(/^Odchod do důchodu: ročník 1989 a mladší — /);
+});
+
 it("birthYearTable has 29 rows ending with the younger page", () => {
   const rows = birthYearTable();
   expect(rows).toHaveLength(29);
   expect(rows.at(-1)!.path).toBe(YOUNGER_PATH);
+  expect(rows.at(-1)!.reachText).toBe("od 2056");
+  expect(rows.find((r) => r.label === "1975")!.reachText).toBe("2040–2041");
+  expect(rows.find((r) => r.label === "1965")!.reachText).toBe("2030");
 });

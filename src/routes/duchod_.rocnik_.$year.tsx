@@ -64,7 +64,7 @@ function crumbs(l: Loaded) {
   const last =
     l.kind === "year"
       ? { name: `Ročník ${l.model.birthYear}`, path: birthYearPath(l.model.birthYear) }
-      : { name: "Ročník 1989 a mladší", path: YOUNGER_PATH };
+      : { name: l.model.label, path: YOUNGER_PATH };
   return [
     { name: "Důchodová kalkulačka", path: "/duchod" },
     { name: "Podle ročníku", path: BIRTH_YEAR_TABLE_PATH },
@@ -81,6 +81,7 @@ function BirthYearPage() {
     <div className="mx-auto max-w-3xl space-y-8">
       <Breadcrumb items={crumbs(l)} />
       <AnswerHero eyebrow="Zákonný důchodový věk" h1={m.h1} sentence={m.answerSentence} cta={CTA} />
+      <p className="text-xs leading-relaxed text-muted-foreground">{bindNumbers(m.basis)}</p>
       {l.kind === "year" ? <YearBody a={l.model} /> : <YoungerBody a={l.model} />}
       <FaqList faq={m.faq} />
     </div>
@@ -93,12 +94,7 @@ function YearBody({ a }: { a: BirthYearAnswer }) {
       <div className="grid gap-4 sm:grid-cols-3">
         <StatTile label="Zákonný důchodový věk" value={bindNumbers(a.age)} />
         <StatTile label="Rok odchodu" value={range(a.reach)} />
-        {a.yearsLeft !== null && (
-          <StatTile
-            label="Zbývá"
-            value={bindNumbers(`${a.yearsLeft} ${a.yearsLeft === 1 ? "rok" : a.yearsLeft < 5 ? "roky" : "let"}`)}
-          />
-        )}
+        {a.yearsLeftText !== null && <StatTile label="Zbývá" value={bindNumbers(a.yearsLeftText)} />}
       </div>
 
       {a.womenByChildren ? (
