@@ -55,7 +55,7 @@ export type BirthYearAnswer = {
   status: "ahead" | "thisYear" | "reached";
   yearsLeft: number | null;
   womenByChildren: { label: string; age: string; reach: Reach }[] | null;
-  early: { age: string; reach: Reach } | null;
+  early: { age: string; reach: Reach; sentence: string } | null;
   neighbours: { label: string; path: string }[];
   title: string;
   description: string;
@@ -98,9 +98,16 @@ export function birthYearAnswer(birthYear: number, currentYear: number): BirthYe
 
   const earlyReach = reachYears(birthYear, ageMonths - EARLY_MONTHS);
   // Only offered while the early window still lies ahead; a passed year would read as stale.
+  const earlyAge = ageText(ageMonths - EARLY_MONTHS);
   const early =
     status === "ahead" && earlyReach.from > currentYear
-      ? { age: ageText(ageMonths - EARLY_MONTHS), reach: earlyReach }
+      ? {
+          age: earlyAge,
+          reach: earlyReach,
+          sentence: bindNumbers(
+            `Při splnění potřebné doby pojištění lze odejít nejdříve o ${yearsText(EARLY_MONTHS / 12)} před zákonným důchodovým věkem, tedy ve věku ${earlyAge} v roce ${inYear(earlyReach)}. Předčasný důchod je ale trvale nižší.`,
+          ),
+        }
       : null;
 
   const index = BIRTH_YEARS.indexOf(birthYear);
@@ -132,9 +139,7 @@ export function birthYearAnswer(birthYear: number, currentYear: number): BirthYe
   if (early) {
     faq.push({
       q: `Jak je to s předčasným důchodem u ročníku ${birthYear}?`,
-      a: bindNumbers(
-        `Odejít lze nejdříve o 3 roky před zákonným důchodovým věkem, tedy ve věku ${early.age} v roce ${inYear(early.reach)}. Předčasný důchod je ale trvale nižší a jeho výše závisí na počtu pojištěných let.`,
-      ),
+      a: bindNumbers(`${early.sentence} Jeho výše závisí na počtu pojištěných let.`),
     });
   }
 

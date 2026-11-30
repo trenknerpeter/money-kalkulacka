@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { BIRTH_YEARS, YOUNGER_PATH } from "./answerPages";
+import { bindNumbers } from "./nbsp";
 import { statutoryAgeMonths } from "./pension";
 import { ageText, birthYearAnswer, birthYearTable, reachYears, youngerAnswer } from "./pensionAnswer";
 
@@ -24,7 +25,11 @@ describe("birthYearAnswer", () => {
     expect(m.status).toBe("ahead");
     expect(m.yearsLeft).toBe(14);
     expect(m.womenByChildren).toBeNull();
-    expect(m.early).toEqual({ age: "62 let a 10 měsíců", reach: { from: 2037, to: 2038 } });
+    expect(m.early).toMatchObject({ age: "62 let a 10 měsíců", reach: { from: 2037, to: 2038 } });
+    const bound = bindNumbers("o 3 roky");
+    expect(m.early!.sentence).toContain(bound);
+    expect(m.early!.sentence).toContain(bindNumbers("62 let a 10 měsíců"));
+    expect(m.early!.sentence).toContain(bindNumbers("2037 nebo 2038"));
     expect(m.answerSentence).toContain("2040 nebo 2041");
   });
   it("1965 has the women-by-children table from the engine", () => {
@@ -55,7 +60,11 @@ describe("birthYearAnswer", () => {
   });
   it("1975 at 2026 still offers early retirement", () => {
     const m = birthYearAnswer(1975, 2026);
-    expect(m.early).toEqual({ age: "62 let a 10 měsíců", reach: { from: 2037, to: 2038 } });
+    expect(m.early).toMatchObject({ age: "62 let a 10 měsíců", reach: { from: 2037, to: 2038 } });
+    const bound = bindNumbers("o 3 roky");
+    expect(m.early!.sentence).toContain(bound);
+    expect(m.early!.sentence).toContain(bindNumbers("62 let a 10 měsíců"));
+    expect(m.early!.sentence).toContain(bindNumbers("2037 nebo 2038"));
     expect(m.faq.some((f) => /předčasn/i.test(f.q))).toBe(true);
   });
   it("1988 links on to the younger page", () =>

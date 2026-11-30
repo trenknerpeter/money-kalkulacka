@@ -43,7 +43,7 @@ export const Route = createFileRoute("/duchod_/rocnik_/$year")({
   head: ({ loaderData }) => {
     if (!loaderData) return {};
     const m = loaderData.model;
-    const path = loaderData.kind === "year" ? birthYearPath(m.birthYear) : YOUNGER_PATH;
+    const path = loaderData.kind === "year" ? birthYearPath(loaderData.model.birthYear) : YOUNGER_PATH;
     return {
       meta: [
         { title: m.title },
@@ -120,9 +120,7 @@ function YearBody({ a }: { a: BirthYearAnswer }) {
         <section>
           <h2 className="text-lg font-semibold tracking-tight">Předčasný důchod</h2>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            {bindNumbers(
-              `Odejít lze nejdříve o 3 roky před zákonným důchodovým věkem, tedy ve věku ${a.early.age} v roce ${range(a.early.reach)}. Předčasný důchod je ale trvale nižší.`,
-            )}
+            {a.early.sentence}
           </p>
         </section>
       )}
