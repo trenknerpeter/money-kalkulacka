@@ -18,6 +18,18 @@ describe("bindNumbers", () => {
     expect(bindNumbers("zvýší částku o 3 miliony")).toBe(n("zvýší částku o 3_miliony"));
   });
 
+  it("binds a single year and a single month", () => {
+    expect(bindNumbers("65 let a 1 měsíc")).toBe(n("65_let a 1_měsíc"));
+    expect(bindNumbers("zbývá 1 rok.")).toBe(n("zbývá 1_rok."));
+    expect(bindNumbers("za 2 měsíce a 3 roky")).toBe(n("za 2_měsíce a 3_roky"));
+  });
+
+  it("does not bind longer words that start with a unit", () => {
+    expect(bindNumbers("o 1 rokem")).toBe("o 1 rokem");
+    expect(bindNumbers("po 1 měsíčním")).toBe("po 1 měsíčním");
+    expect(bindNumbers("5 rokle")).toBe("5 rokle");
+  });
+
   it("leaves ordinary spaces alone", () => {
     expect(bindNumbers("v roce 2026 a 5 dětí")).toBe("v roce 2026 a 5 dětí");
     expect(bindNumbers("12 hours, 1234 people")).toBe("12 hours, 1234 people");

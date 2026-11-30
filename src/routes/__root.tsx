@@ -18,6 +18,7 @@ import { AppShell } from "../components/AppShell";
 import { THEME_BOOT } from "../lib/theme";
 import { OG_IMAGE } from "../lib/seo";
 import { useNativeShell } from "../lib/native";
+import { useVisitCounter } from "../lib/analytics";
 
 function NotFoundComponent() {
   return (
@@ -149,6 +150,7 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   useNativeShell();
+  useVisitCounter();
 
   return (
     <QueryClientProvider client={queryClient}>

@@ -64,6 +64,9 @@ export const CZ_2026: SalaryRules = {
   healthTotalBp: 1350,
 };
 
+/** The rules the answer pages use; the yearly rollover changes only this line. */
+export const CURRENT_SALARY_RULES = CZ_2026;
+
 export type SalaryResult = {
   gross: number;
   social: number;

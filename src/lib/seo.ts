@@ -71,3 +71,20 @@ export function faqLd(faq: { q: string; a: string }[]) {
     }),
   };
 }
+
+/** schema.org BreadcrumbList. Items in order from the top level down to the current page. */
+export function breadcrumbLd(items: { name: string; path: string }[]) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: items.map(({ name, path }, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        name,
+        item: urlFor(path),
+      })),
+    }),
+  };
+}
