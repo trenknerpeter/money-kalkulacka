@@ -36,6 +36,9 @@ export type SalaryTableRow = {
 const KIDS_COUNTS = [0, 1, 2, 3, 4] as const;
 const NEIGHBOUR_STEP = 5000;
 
+export const SALARY_ASSUMPTIONS =
+  "Platí pro zaměstnance s podepsaným prohlášením poplatníka, bez dětí a bez dalších slev.";
+
 export const NOTE_TEXT: Record<SalaryNote, string> = {
   belowMinWage:
     "Mzda je pod minimální mzdou, proto zaměstnanec doplácí zdravotní pojištění do minimálního vyměřovacího základu.",
@@ -100,7 +103,7 @@ export function salaryAnswer(gross: number, rules: SalaryRules = CZ_2026): Salar
     ),
     h1: copy(`Čistá mzda z ${g} hrubého (${year})`),
     answerSentence: copy(`Z hrubé mzdy ${g} dostanete v roce ${year} čistého ${n}.`),
-    assumptions: "Platí pro zaměstnance s podepsaným prohlášením poplatníka, bez dětí a bez dalších slev.",
+    assumptions: SALARY_ASSUMPTIONS,
     faq: [
       {
         q: copy(`Kolik je čistá mzda z ${g} hrubého v roce ${year}?`),

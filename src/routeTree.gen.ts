@@ -16,6 +16,8 @@ import { Route as InvestRouteImport } from './routes/invest'
 import { Route as MortgageRouteImport } from './routes/mortgage'
 import { Route as MzdaRouteImport } from './routes/mzda'
 import { Route as PlanRouteImport } from './routes/plan'
+import { Route as MzdaGrossRouteImport } from './routes/mzda_.$gross'
+import { Route as MzdaTabulkaRouteImport } from './routes/mzda_.tabulka'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +54,16 @@ const PlanRoute = PlanRouteImport.update({
   path: '/plan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MzdaGrossRoute = MzdaGrossRouteImport.update({
+  id: '/mzda_/$gross',
+  path: '/mzda/$gross',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MzdaTabulkaRoute = MzdaTabulkaRouteImport.update({
+  id: '/mzda_/tabulka',
+  path: '/mzda/tabulka',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +73,8 @@ export interface FileRoutesByFullPath {
   '/mortgage': typeof MortgageRoute
   '/mzda': typeof MzdaRoute
   '/plan': typeof PlanRoute
+  '/mzda/$gross': typeof MzdaGrossRoute
+  '/mzda/tabulka': typeof MzdaTabulkaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +84,8 @@ export interface FileRoutesByTo {
   '/mortgage': typeof MortgageRoute
   '/mzda': typeof MzdaRoute
   '/plan': typeof PlanRoute
+  '/mzda/$gross': typeof MzdaGrossRoute
+  '/mzda/tabulka': typeof MzdaTabulkaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,14 +96,32 @@ export interface FileRoutesById {
   '/mortgage': typeof MortgageRoute
   '/mzda': typeof MzdaRoute
   '/plan': typeof PlanRoute
+  '/mzda_/$gross': typeof MzdaGrossRoute
+  '/mzda_/tabulka': typeof MzdaTabulkaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/dashboard' | '/duchod' | '/invest' | '/mortgage' | '/mzda' | '/plan'
+    | '/'
+    | '/dashboard'
+    | '/duchod'
+    | '/invest'
+    | '/mortgage'
+    | '/mzda'
+    | '/plan'
+    | '/mzda/$gross'
+    | '/mzda/tabulka'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/dashboard' | '/duchod' | '/invest' | '/mortgage' | '/mzda' | '/plan'
+    | '/'
+    | '/dashboard'
+    | '/duchod'
+    | '/invest'
+    | '/mortgage'
+    | '/mzda'
+    | '/plan'
+    | '/mzda/$gross'
+    | '/mzda/tabulka'
   id:
     | '__root__'
     | '/'
@@ -97,6 +131,8 @@ export interface FileRouteTypes {
     | '/mortgage'
     | '/mzda'
     | '/plan'
+    | '/mzda_/$gross'
+    | '/mzda_/tabulka'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -107,6 +143,8 @@ export interface RootRouteChildren {
   MortgageRoute: typeof MortgageRoute
   MzdaRoute: typeof MzdaRoute
   PlanRoute: typeof PlanRoute
+  MzdaGrossRoute: typeof MzdaGrossRoute
+  MzdaTabulkaRoute: typeof MzdaTabulkaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -160,6 +198,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mzda_/$gross': {
+      id: '/mzda_/$gross'
+      path: '/mzda/$gross'
+      fullPath: '/mzda/$gross'
+      preLoaderRoute: typeof MzdaGrossRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mzda_/tabulka': {
+      id: '/mzda_/tabulka'
+      path: '/mzda/tabulka'
+      fullPath: '/mzda/tabulka'
+      preLoaderRoute: typeof MzdaTabulkaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -171,6 +223,8 @@ const rootRouteChildren: RootRouteChildren = {
   MortgageRoute: MortgageRoute,
   MzdaRoute: MzdaRoute,
   PlanRoute: PlanRoute,
+  MzdaGrossRoute: MzdaGrossRoute,
+  MzdaTabulkaRoute: MzdaTabulkaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
