@@ -96,9 +96,11 @@ export function birthYearAnswer(birthYear: number, currentYear: number): BirthYe
       })
     : null;
 
+  const earlyReach = reachYears(birthYear, ageMonths - EARLY_MONTHS);
+  // Only offered while the early window still lies ahead; a passed year would read as stale.
   const early =
-    status === "ahead"
-      ? { age: ageText(ageMonths - EARLY_MONTHS), reach: reachYears(birthYear, ageMonths - EARLY_MONTHS) }
+    status === "ahead" && earlyReach.from > currentYear
+      ? { age: ageText(ageMonths - EARLY_MONTHS), reach: earlyReach }
       : null;
 
   const index = BIRTH_YEARS.indexOf(birthYear);

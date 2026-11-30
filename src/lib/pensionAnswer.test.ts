@@ -48,6 +48,16 @@ describe("birthYearAnswer", () => {
     expect(first.answerSentence).toContain("Dosahujete");
     expect(birthYearAnswer(1961, 2026).status).toBe("thisYear");
   });
+  it.each([1963, 1964])("%i at 2026: early window already started, so no early retirement", (y) => {
+    const m = birthYearAnswer(y, 2026);
+    expect(m.early).toBeNull();
+    expect(m.faq.some((f) => /předčasn/i.test(f.q))).toBe(false);
+  });
+  it("1975 at 2026 still offers early retirement", () => {
+    const m = birthYearAnswer(1975, 2026);
+    expect(m.early).toEqual({ age: "62 let a 10 měsíců", reach: { from: 2037, to: 2038 } });
+    expect(m.faq.some((f) => /předčasn/i.test(f.q))).toBe(true);
+  });
   it("1988 links on to the younger page", () =>
     expect(birthYearAnswer(1988, 2026).neighbours.at(-1)!.path).toBe(YOUNGER_PATH));
   it("titles and descriptions are unique", () => {
